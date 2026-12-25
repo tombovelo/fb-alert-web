@@ -125,7 +125,7 @@ export function AdminUserMonitorsPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100dvh_-_4.75rem)] flex-col -mb-[7.25rem] md:min-h-[calc(100dvh_-_1.75rem)] md:-mb-[3.75rem]">
+    <div className="flex min-h-[calc(100dvh_-_11rem_-_env(safe-area-inset-bottom))] flex-col md:min-h-[calc(100dvh_-_5.5rem)]">
       <PageHeader
         title="Surveillances de l’utilisateur"
         subtitle={
@@ -169,13 +169,13 @@ export function AdminUserMonitorsPage() {
         />
       ) : monitors.length === 0 ? (
         <EmptyState
-          className="flex-1 pb-[15.25rem]! md:pb-[12.25rem]!"
+          className="flex-1"
           icon={Bell}
           title="Aucune surveillance"
           subtitle="Cet utilisateur n’a encore aucune surveillance configurée."
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="flex flex-col md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-3">
           {monitors.map((monitor) => (
             <MonitorCard
               key={monitor.id}

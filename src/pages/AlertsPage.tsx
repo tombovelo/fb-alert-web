@@ -138,7 +138,7 @@ export function AlertsPage() {
   const hasFilter = sourceType !== 'ALL' || Boolean(appliedSearch)
 
   return (
-    <div className="flex min-h-[calc(100dvh_-_4.75rem)] flex-col -mb-[7.25rem] md:min-h-[calc(100dvh_-_1.75rem)] md:-mb-[3.75rem]">
+    <div className="flex min-h-[calc(100dvh_-_11rem_-_env(safe-area-inset-bottom))] flex-col md:min-h-[calc(100dvh_-_5.5rem)]">
       <div className="sticky top-14 z-20 -mx-3 mb-2 flex flex-col gap-3 bg-[#F7F8FA]/95 px-3 pt-1 pb-3 backdrop-blur sm:-mx-5 sm:px-5 md:top-0 md:-mt-7 md:pt-7">
         <TextField
           placeholder="Rechercher une alerte…"
@@ -212,7 +212,7 @@ export function AlertsPage() {
         />
       ) : items.length === 0 ? (
         <EmptyState
-          className="flex-1 pb-[15.25rem]! md:pb-[12.25rem]!"
+          className="flex-1"
           icon={Bell}
           title="Aucune alerte"
           subtitle={
@@ -222,7 +222,7 @@ export function AlertsPage() {
           }
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="flex flex-col border-t border-line md:grid md:grid-cols-2 md:gap-4 md:border-t-0 xl:grid-cols-3">
           {items.map((alert) => (
             <AlertCard
               key={alert.id}

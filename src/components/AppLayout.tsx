@@ -33,7 +33,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/alerts', label: 'Alertes', icon: Bell },
   { to: '/news', label: 'News', icon: Newspaper },
   { to: '/favorites', label: 'Favoris', icon: Heart },
-  { to: '/monitors', label: 'Surveillances', icon: SlidersHorizontal },
+  { to: '/monitors', label: 'Paramétrage', icon: SlidersHorizontal },
   { to: '/profile', label: 'Profil', icon: User },
 ]
 
@@ -122,7 +122,7 @@ function AppLayoutContent() {
                   )
                 }
               >
-                {({ isActive }) => (
+                {() => (
                   <>
                     <Icon className="h-[18px] w-[18px] shrink-0" />
                     <span className="min-w-0 flex-1 truncate">
@@ -132,9 +132,7 @@ function AppLayoutContent() {
                       <span
                         className={cn(
                           'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-bold leading-none',
-                          isActive
-                            ? 'bg-primary text-white'
-                            : 'bg-primary-soft text-primary',
+                          'bg-danger text-white',
                         )}
                       >
                         {count}
@@ -160,7 +158,7 @@ function AppLayoutContent() {
               )
             }
           >
-            {({ isActive }) => (
+            {() => (
               <>
                 {isAdmin ? (
                   <Users className="h-[18px] w-[18px] shrink-0" />
@@ -174,9 +172,7 @@ function AppLayoutContent() {
                   <span
                     className={cn(
                       'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-bold leading-none',
-                      isActive
-                        ? 'bg-primary text-white'
-                        : 'bg-primary-soft text-primary',
+                      'bg-danger text-white',
                     )}
                   >
                     {usersCount}
@@ -236,7 +232,7 @@ function AppLayoutContent() {
         </a>
       </header>
 
-      <main className="min-w-0 pt-14 pb-24 md:pt-0 md:pl-64 md:pb-8">
+      <main className="min-w-0 pt-14 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pt-0 md:pb-8 md:pl-64">
         <div className="w-full px-3 py-5 sm:px-5 md:py-7">
           <Outlet />
         </div>
@@ -261,7 +257,7 @@ function AppLayoutContent() {
                   )
                 }
               >
-                {({ isActive }) => (
+                {() => (
                   <>
                     <span className="relative inline-flex">
                       <Icon className="h-[19px] w-[19px]" />
@@ -269,9 +265,7 @@ function AppLayoutContent() {
                         <span
                           className={cn(
                             'absolute -top-1.5 -right-2.5 z-10 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none',
-                            isActive
-                              ? 'bg-primary text-white'
-                              : 'bg-primary-soft text-primary',
+                            'bg-danger text-white',
                           )}
                         >
                           {count}
@@ -279,7 +273,7 @@ function AppLayoutContent() {
                       ) : null}
                     </span>
                     <span className="max-w-full truncate">
-                      {item.label === 'Surveillances' ? 'Veilles' : item.label}
+                      {item.label}
                     </span>
                   </>
                 )}

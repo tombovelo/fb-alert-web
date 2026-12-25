@@ -10,7 +10,7 @@ export function CardSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'flex h-full flex-col rounded-2xl border border-line bg-white p-4',
+        'flex h-full flex-col border-b border-line bg-white p-4 md:rounded-2xl md:border',
         className,
       )}
     >
@@ -31,7 +31,7 @@ export function CardSkeleton({ className }: { className?: string }) {
 
 export function ListSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <div className="flex flex-col md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-3">
       {Array.from({ length: count }).map((_, index) => (
         <CardSkeleton key={index} />
       ))}

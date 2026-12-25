@@ -185,7 +185,7 @@ export function MonitorsPage() {
   const daysLeft = profile ? subscriptionDaysLeft(profile, now) : null
 
   return (
-    <div>
+    <div className="flex min-h-[calc(100dvh_-_11rem_-_env(safe-area-inset-bottom))] flex-col md:min-h-[calc(100dvh_-_5.5rem)]">
       {isAdmin && profile ? (
         <section className="mb-4 flex h-11 items-center gap-2.5 rounded-xl border border-line bg-white px-3">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
@@ -212,7 +212,7 @@ export function MonitorsPage() {
         {isAdmin ? (
           <Link
             to="/admin/subscriptions"
-            className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-line bg-white px-3 transition-colors hover:border-primary/40"
+            className="flex h-11 min-w-0 items-center gap-2.5 rounded-xl border border-line bg-white px-3 transition-colors hover:border-primary/40 sm:flex-1"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
               <Users className="h-4 w-4" />
@@ -228,7 +228,7 @@ export function MonitorsPage() {
         ) : (
           <Link
             to="/subscription"
-            className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-line bg-white px-3 transition-colors hover:border-primary/40"
+            className="flex h-11 min-w-0 items-center gap-2.5 rounded-xl border border-line bg-white px-3 transition-colors hover:border-primary/40 sm:flex-1"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
               <Timer className="h-4 w-4" />
@@ -292,26 +292,13 @@ export function MonitorsPage() {
         />
       ) : monitors.length === 0 ? (
         <EmptyState
+          className="flex-1"
           icon={Bell}
           title="Aucune surveillance"
           subtitle="Ajoutez une URL FB pour commencer à recevoir des alertes."
-          action={
-            <Button
-              onClick={() =>
-                navigate(
-                  templateId
-                    ? `/monitors/new?templateId=${encodeURIComponent(templateId)}`
-                    : '/monitors/new',
-                )
-              }
-              icon={<Plus className="h-4 w-4" />}
-            >
-              Nouvelle surveillance
-            </Button>
-          }
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="flex flex-col border-t border-line md:grid md:grid-cols-2 md:gap-4 md:border-t-0 xl:grid-cols-3">
           {monitors.map((monitor) => (
             <MonitorCard
               key={monitor.id}

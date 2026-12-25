@@ -108,7 +108,7 @@ export function AlertCard({
             window.open(alert.post.url, '_blank', 'noopener,noreferrer')
           }
         }}
-        className="flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-md"
+        className="flex cursor-pointer flex-col overflow-hidden border-b border-line bg-white transition-shadow hover:shadow-md md:rounded-2xl md:border"
       >
         <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
           {entityName && !isMarketplace ? (
@@ -191,7 +191,7 @@ export function AlertCard({
       onKeyDown={(event) => {
         if (event.key === 'Enter') navigate(`/alerts/${alert.id}`)
       }}
-      className="flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-md"
+      className="flex cursor-pointer flex-col overflow-hidden border-b border-line bg-white transition-shadow hover:shadow-md md:rounded-2xl md:border"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
         {showSourceLine ? (

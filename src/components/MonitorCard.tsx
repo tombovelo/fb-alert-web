@@ -92,7 +92,7 @@ export function MonitorCard({
       : null
 
   return (
-    <article className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-white p-4">
+    <article className="flex min-w-0 flex-col gap-3 border-b border-line bg-white p-4 md:rounded-2xl md:border">
       <div className="flex min-w-0 items-center gap-2">
         <span className={cn('h-2.5 w-2.5 shrink-0 rounded-full', state.dot)} />
         <MarqueeText
@@ -164,7 +164,7 @@ export function MonitorCard({
         </div>
       ) : null}
 
-      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3">
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 border-line pt-3 md:border-t">
         <button
           type="button"
           role="checkbox"
