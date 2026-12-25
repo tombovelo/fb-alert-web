@@ -15,6 +15,7 @@ import { formatPrice, timeAgo } from '../lib/format'
 import { SOURCE_LABELS } from '../lib/labels'
 import { Badge } from './ui/Badge'
 import { ImageWithFallback } from './ui/ImageWithFallback'
+import { MarqueeText } from './ui/MarqueeText'
 
 export function PostCard({
   item,
@@ -77,9 +78,12 @@ export function PostCard({
     >
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
         {entityName ? (
-          <div className="flex items-center gap-1.5 text-primary">
+          <div className="flex min-w-0 items-center gap-1.5 text-primary">
             <Building2 className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate text-[13px] font-bold">{entityName}</span>
+            <MarqueeText
+              text={entityName}
+              className="text-[13px] font-bold"
+            />
           </div>
         ) : null}
 
