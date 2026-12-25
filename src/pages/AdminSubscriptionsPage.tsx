@@ -28,6 +28,7 @@ import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { EmptyState, Skeleton } from '../components/ui/Feedback'
+import { MarqueeText } from '../components/ui/MarqueeText'
 import { Switch } from '../components/ui/Switch'
 import { TextField } from '../components/ui/TextField'
 import {
@@ -55,8 +56,8 @@ type BusyAction = 'activate' | 'resiliate' | 'role' | 'delete'
 
 function SubscriptionsSkeleton() {
   return (
-    <div className="flex flex-col gap-4">
-      <div className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+    <div className="flex flex-col md:gap-4">
+      <div className="border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
         <div className="flex items-start gap-3">
           <Skeleton className="h-9 w-9 shrink-0 rounded-xl" />
           <div className="space-y-1.5">
@@ -70,11 +71,11 @@ function SubscriptionsSkeleton() {
         </div>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="flex flex-col md:grid md:grid-cols-1 md:gap-4 xl:grid-cols-2">
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4"
+            className="flex flex-col gap-3 border-b border-line bg-white p-4 md:rounded-2xl md:border"
           >
             <div className="flex items-start justify-between gap-2">
               <Skeleton className="h-4 w-44" />
@@ -354,9 +355,9 @@ export function AdminSubscriptionsPage() {
       {loading ? (
         <SubscriptionsSkeleton />
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col md:gap-4">
           {anyError ? (
-            <div className="flex flex-col gap-2 rounded-xl bg-danger-soft px-3 py-2.5 text-sm text-danger sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-3 flex flex-col gap-2 rounded-xl bg-danger-soft px-3 py-2.5 text-sm text-danger sm:flex-row sm:items-center sm:justify-between md:mb-0">
               <span className="flex items-start gap-2">
                 <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
                 {getErrorMessage(
@@ -374,7 +375,7 @@ export function AdminSubscriptionsPage() {
             </div>
           ) : null}
 
-          <section className="min-w-0 rounded-2xl border border-line bg-white p-4 sm:p-5">
+          <section className="min-w-0 border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
             <div className="flex items-start gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
                 <Phone className="h-4 w-4" />
@@ -425,6 +426,7 @@ export function AdminSubscriptionsPage() {
                 subsQuery.error,
                 'Impossible de charger les abonnements.',
               )}
+              className="my-4 md:my-0"
               action={
                 <Button variant="outline" onClick={refetchAll}>
                   Réessayer
@@ -436,9 +438,10 @@ export function AdminSubscriptionsPage() {
               icon={Users}
               title="Aucun utilisateur"
               subtitle="Aucun utilisateur à gérer pour le moment."
+              className="my-4 md:my-0"
             />
           ) : (
-            <div className="grid gap-4 xl:grid-cols-2">
+            <div className="flex flex-col md:grid md:grid-cols-1 md:gap-4 xl:grid-cols-2">
               {visibleSubs.map((sub) => {
                 const status = sub.subscriptionStatus ?? 'TRIAL'
                 const statusLabel = SUBSCRIPTION_LABELS[status] ?? status
@@ -456,16 +459,19 @@ export function AdminSubscriptionsPage() {
                 return (
                   <article
                     key={sub.id}
-                    className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-white p-4"
+                    className="flex min-w-0 flex-col gap-3 border-b border-line bg-white p-4 md:rounded-2xl md:border"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <Link
                         to={`/admin/users/${encodeURIComponent(sub.id)}/monitors`}
                         state={{ email: sub.email }}
                         title="Voir les surveillances de cet utilisateur"
-                        className="min-w-0 flex-1 truncate text-[15px] font-bold text-ink hover:text-primary hover:underline"
+                        className="group min-w-0 flex-1 overflow-hidden text-[15px] font-bold text-ink hover:text-primary"
                       >
-                        {sub.email}
+                        <MarqueeText
+                          text={sub.email}
+                          className="font-bold text-ink group-hover:text-primary group-hover:underline"
+                        />
                       </Link>
                       <div className="flex shrink-0 items-center gap-2">
                         <span className="text-[11px] font-semibold text-ink-secondary">

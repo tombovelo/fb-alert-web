@@ -86,7 +86,7 @@ export function FavoritesPage() {
   )
 
   return (
-    <div className="flex min-h-[calc(100dvh_-_4.75rem)] flex-col -mb-[7.25rem] md:min-h-[calc(100dvh_-_1.75rem)] md:-mb-[3.75rem]">
+    <div className="flex min-h-[calc(100dvh_-_11rem_-_env(safe-area-inset-bottom))] flex-col md:min-h-[calc(100dvh_-_5.5rem)]">
       {error && items.length > 0 ? (
         <div className="mb-4 rounded-xl bg-danger-soft px-3 py-2.5 text-sm text-danger">
           {error}
@@ -108,13 +108,13 @@ export function FavoritesPage() {
         />
       ) : items.length === 0 ? (
         <EmptyState
-          className="flex-1 pb-[8.25rem]! md:pb-[5.25rem]!"
+          className="flex-1"
           icon={Heart}
           title="Aucun favori"
           subtitle="Cliquez sur le cœur d’une alerte ou d’une publication pour la retrouver ici."
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="flex flex-col md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-3">
           {items.map((item) => (
             <PostCard
               key={item.id}

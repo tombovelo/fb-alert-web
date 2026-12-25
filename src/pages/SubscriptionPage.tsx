@@ -45,22 +45,26 @@ const DAILY_PRICE_AR = 200
 function SubscriptionSkeleton() {
   return (
     <div
-      className="flex flex-col gap-4"
+      className="flex flex-col md:gap-4"
       aria-busy="true"
       aria-label="Chargement de l’abonnement…"
     >
-      <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+      <section className="border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
         <div className="flex flex-wrap items-center gap-2">
-          <Skeleton className="h-9 w-9 shrink-0 rounded-xl" />
+          <Skeleton className="h-6 w-6 shrink-0 rounded-lg" />
           <Skeleton className="h-4 w-16" />
           <Skeleton className="h-6 w-44 sm:w-52" />
         </div>
-        <div className="mt-3 flex items-center gap-2">
-          <Skeleton className="h-4 w-4 shrink-0 rounded-md" />
+        <div className="mt-2 flex items-center gap-2">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+            <Skeleton className="h-4 w-4 rounded-md" />
+          </span>
           <Skeleton className="h-4 w-40" />
         </div>
         <div className="mt-2 flex items-center gap-2">
-          <Skeleton className="h-4 w-4 shrink-0 rounded-md" />
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+            <Skeleton className="h-4 w-4 rounded-md" />
+          </span>
           <Skeleton className="h-4 w-52" />
         </div>
         <div className="mt-4 rounded-xl border border-line px-3 py-2.5">
@@ -69,7 +73,7 @@ function SubscriptionSkeleton() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+      <section className="border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
         <div className="flex items-center justify-between gap-3">
           <Skeleton className="h-4 w-36" />
           <Skeleton className="h-6 w-16 rounded-full" />
@@ -80,7 +84,7 @@ function SubscriptionSkeleton() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+      <section className="border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
         <div className="flex items-center gap-2">
           <Skeleton className="h-4 w-4 shrink-0 rounded-md" />
           <Skeleton className="h-4 w-44" />
@@ -218,10 +222,10 @@ export function SubscriptionPage() {
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-4">
-        <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+      <div className="flex flex-col md:gap-4">
+        <section className="border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
               <Phone className="h-4 w-4" />
             </span>
             <span className="text-sm font-semibold text-ink">Numéro :</span>
@@ -230,13 +234,17 @@ export function SubscriptionPage() {
             </span>
           </div>
 
-          <div className="mt-3 flex items-center gap-2 text-sm text-ink-secondary">
-            <UserRound className="h-4 w-4 shrink-0 text-primary" />
+          <div className="mt-2 flex items-center gap-2 text-sm text-ink-secondary">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center text-primary">
+              <UserRound className="h-4 w-4" />
+            </span>
             <span>Nom : Agnontsoa Hourray</span>
           </div>
 
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
-            <Wallet className="h-4 w-4 shrink-0 text-primary" />
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center text-primary">
+              <Wallet className="h-4 w-4" />
+            </span>
             <span className="font-semibold text-ink">Montant :</span>
             <span className="font-bold text-ink">
               {formatAr(DAILY_PRICE_AR * 2)} Ar pour 2 jours
@@ -252,7 +260,7 @@ export function SubscriptionPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+        <section className="border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-bold text-ink">Mon abonnement</h2>
             <Badge tone={statusBadge}>{statusLabel}</Badge>
@@ -280,7 +288,7 @@ export function SubscriptionPage() {
         </section>
 
         {request ? (
-          <section className="rounded-2xl border border-amber-soft bg-amber-soft/50 p-4 sm:p-5">
+          <section className="border-b border-amber-soft bg-amber-soft/50 p-4 sm:p-5 md:rounded-2xl md:border">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-amber" />
               <h2 className="text-sm font-bold text-ink">Demande en attente</h2>
@@ -306,7 +314,7 @@ export function SubscriptionPage() {
             </div>
           </section>
         ) : activeNow ? (
-          <section className="rounded-2xl border border-danger/30 bg-danger-soft p-4 sm:p-5">
+          <section className="border-b border-danger/30 bg-danger-soft p-4 sm:p-5 md:rounded-2xl md:border">
             <div className="flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-danger" />
               <h2 className="text-sm font-extrabold text-danger">
@@ -322,7 +330,7 @@ export function SubscriptionPage() {
             </p>
           </section>
         ) : (
-          <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+          <section className="border-b border-line bg-white p-4 sm:p-5 md:rounded-2xl md:border">
             <h2 className="text-sm font-bold text-ink">Nouvelle demande</h2>
             <form onSubmit={onSubmit} className="mt-3 flex flex-col gap-3">
               {formError ? (
@@ -386,7 +394,7 @@ export function SubscriptionPage() {
         )}
 
         {profile.role === 'ADMIN' ? (
-          <p className="text-xs text-ink-muted">
+          <p className="mt-3 text-xs text-ink-muted md:mt-0">
             Connecté en tant qu’{ROLE_LABELS[profile.role] ?? profile.role} :
             votre abonnement est géré par l’administration.
           </p>
