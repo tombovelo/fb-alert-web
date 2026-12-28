@@ -18,7 +18,7 @@ import type {
   UpdateMonitorInput,
 } from './types'
 
-type QueryParams = Record<string, string | number | undefined>
+type QueryParams = Record<string, string | number | boolean | undefined>
 
 function buildQuery(params: QueryParams): string {
   const search = new URLSearchParams()
@@ -53,6 +53,7 @@ export type AlertsQuery = {
   sourceId?: string
   sourceType?: SourceType
   q?: string
+  unique?: boolean
 }
 
 export type PostsQuery = {

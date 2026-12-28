@@ -36,6 +36,7 @@ export function AlertsPage() {
   const { setAlertsCount } = useTabCounts()
   const [sourceType, setSourceType] = useState<SourceType | 'ALL'>('GROUP')
   const [search, setSearch] = useState('')
+  const [uniqueOnly, setUniqueOnly] = useState(true)
   const appliedSearch = useDebouncedValue(search.trim(), 400)
   const now = useNow()
 
@@ -68,6 +69,7 @@ export function AlertsPage() {
           cursor: cursor ?? undefined,
           sourceType: sourceType === 'ALL' ? undefined : sourceType,
           q: appliedSearch || undefined,
+          unique: uniqueOnly || undefined,
           from:
             sourceType === 'ALL'
               ? undefined
@@ -85,7 +87,7 @@ export function AlertsPage() {
         setError(getErrorMessage(err, 'Chargement impossible.'))
       }
     },
-    [trigger, sourceType, appliedSearch],
+    [trigger, sourceType, appliedSearch, uniqueOnly],
   )
 
   useEffect(() => {
@@ -135,32 +137,50 @@ export function AlertsPage() {
     hasMore && !loadingMore && !refreshing,
   )
 
-  const hasFilter = sourceType !== 'ALL' || Boolean(appliedSearch)
+  const hasFilter =
+    sourceType !== 'ALL' || Boolean(appliedSearch) || uniqueOnly
 
   return (
     <div className="flex min-h-[calc(100dvh_-_11rem_-_env(safe-area-inset-bottom))] flex-col md:min-h-[calc(100dvh_-_5.5rem)]">
       <div className="sticky top-14 z-20 -mx-3 mb-2 flex flex-col gap-3 bg-[#F7F8FA]/95 px-3 pt-1 pb-3 backdrop-blur sm:-mx-5 sm:px-5 md:top-0 md:-mt-7 md:pt-7">
-        <TextField
-          placeholder="Rechercher une alerte…"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          leadingIcon={<Search className="h-4 w-4" />}
-          trailing={
-            search.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => setSearch('')}
-                aria-label="Effacer la recherche"
-                className="text-ink-muted hover:text-ink"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            ) : undefined
-          }
-        />
+        <div className="flex items-center gap-2">
+          <TextField
+            containerClassName="min-w-0 flex-1"
+            placeholder="Rechercher une alerte…"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            leadingIcon={<Search className="h-4 w-4" />}
+            trailing={
+              search.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  aria-label="Effacer la recherche"
+                  className="text-ink-muted hover:text-ink"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              ) : undefined
+            }
+          />
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={onRefresh}
+            disabled={refreshing || loading}
+            aria-label="Actualiser"
+            title="Actualiser"
+            className="h-11 w-11 shrink-0"
+            icon={
+              <RefreshCw
+                className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`}
+              />
+            }
+          />
+        </div>
 
         <div className="flex items-center gap-2">
-          <div className="no-scrollbar flex flex-1 gap-2 overflow-x-auto pb-0.5">
+          <div className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto pb-0.5">
             {SOURCE_FILTERS.filter(
               (filter) => filter.key !== 'FEED' || isAdmin,
             ).map((filter) => (
@@ -173,20 +193,18 @@ export function AlertsPage() {
               />
             ))}
           </div>
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={onRefresh}
-            disabled={refreshing || loading}
-            aria-label="Actualiser"
-            title="Actualiser"
-            className="h-9 w-9"
-            icon={
-              <RefreshCw
-                className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`}
-              />
-            }
-          />
+          <label
+            title="Afficher uniquement la publication la plus récente par texte identique"
+            className="flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink-secondary"
+          >
+            <input
+              type="checkbox"
+              checked={uniqueOnly}
+              onChange={(event) => setUniqueOnly(event.target.checked)}
+              className="h-4 w-4 shrink-0 cursor-pointer accent-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            />
+            Unique
+          </label>
         </div>
 
       </div>
