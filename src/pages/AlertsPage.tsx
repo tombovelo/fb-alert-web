@@ -132,6 +132,11 @@ export function AlertsPage() {
     setLoadingMore(false)
   }
 
+  const onUniqueChange = (checked: boolean) => {
+    setUniqueOnly(checked)
+    window.scrollTo(0, 0)
+  }
+
   useInfiniteScroll(
     () => void onLoadMore(),
     hasMore && !loadingMore && !refreshing,
@@ -200,7 +205,7 @@ export function AlertsPage() {
             <input
               type="checkbox"
               checked={uniqueOnly}
-              onChange={(event) => setUniqueOnly(event.target.checked)}
+              onChange={(event) => onUniqueChange(event.target.checked)}
               className="h-4 w-4 shrink-0 cursor-pointer accent-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             />
             Unique
